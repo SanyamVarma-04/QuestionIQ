@@ -100,41 +100,50 @@ def extract_pdf(file):
 
 # ---------------- QUESTION EXTRACTION ----------------
 
-def extract_questions(text):
 
+import re
+
+def extract_questions(text):
     lines = text.split("\n")
     questions = []
+    current_question = []
+
+    # Detect numbered questions: 1. / 1) / Q1.
+    pattern = re.compile(
+        r"^(?:Q(?:uestion)?\s*)?(\d{1,2})[.)]\s*(.+)$",
+        re.IGNORECASE
+    )
 
     for line in lines:
-
         line = line.strip()
 
         if not line:
             continue
 
-        # Remove question numbering
-        line = re.sub(
-            r"^(?:Q(?:uestion)?\s*)?\d+[\).:\-]\s*",
-            "",
-            line,
-            flags=re.IGNORECASE
-        )
+        match = pattern.match(line)
 
-        if len(line.split()) >= 3:
-            questions.append(line)
+        if match:
+            # Save previous question
+            if current_question:
+                questions.append(" ".join(current_question))
 
-    # Fallback for text written in one paragraph
-    if len(questions) <= 1:
+            # Start new question
+            current_question = [match.group(2)]
 
-        parts = re.split(r"(?<=[?])\s+", text)
+        elif current_question:
+            # Add wrapped lines to current question
+            current_question.append(line)
 
-        questions = [
-            p.strip()
-            for p in parts
-            if len(p.split()) >= 3
-        ]
+    # Save last question
+    if current_question:
+        questions.append(" ".join(current_question))
 
-    return questions
+    return [
+        q.strip()
+        for q in questions
+        if len(q.strip()) > 5
+    ]
+
 
 
 # ---------------- TOPIC DETECTION ----------------
