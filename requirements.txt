@@ -1,6 +1,6 @@
-streamlit
-nltk
+Django>=5.2,<6.2
+pypdf
 scikit-learn
 pandas
-matplotlib
-pypdf
+gunicorn
+whitenoise
