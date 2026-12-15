@@ -51,38 +51,98 @@ def extract_questions(text):
     ]
 
 # 2. Detect topic
+
 def detect_topic(question):
     q = question.lower()
 
-    topics = {
-        "NLP": [
-            "tokenization", "stop word", "stopword",
-            "stemming", "lemmatization", "language processing",
-            "natural language", "sentiment analysis",
-            "named entity", "n-gram", "word sense"
-        ],
-        "Machine Learning": [
-            "machine learning", "supervised learning",
-            "unsupervised learning", "classification",
-            "regression", "clustering", "decision tree",
-            "random forest", "svm", "knn"
-        ],
-        "Deep Learning": [
-            "neural network", "cnn", "rnn",
-            "deep learning", "perceptron"
-        ],
-        "DBMS": ["database", "sql", "normalization", "transaction"],
-        "Operating System": [
-            "operating system", "process", "deadlock", "scheduling"
-        ],
-        "Data Structures": [
-            "stack", "queue", "linked list", "tree", "graph"
-        ]
-    }
+    nlp_keywords = [
+        "natural language processing",
+        "nlp",
+        "corpus",
+        "document",
+        "tokenization",
+        "tokenisation",
+        "token",
+        "stemming",
+        "stem",
+        "lemmatization",
+        "lemmatisation",
+        "stop words",
+        "stopword",
+        "n-gram",
+        "ngram",
+        "unigram",
+        "bigram",
+        "trigram",
+        "language model",
+        "pos tagging",
+        "part-of-speech",
+        "parse tree",
+        "parsing",
+        "syntactic parsing",
+        "constituency parsing",
+        "context-free grammar",
+        "cfg",
+        "pcfg",
+        "pcfg",
+        "word sense disambiguation",
+        "wsd",
+        "named entity recognition",
+        "ner",
+        "sentiment analysis",
+        "machine translation",
+        "bag of words",
+        "text classification",
+        "text summarization",
+        "text preprocessing",
+        "speech recognition",
+        "precision",
+        "recall",
+        "f1-score",
+        "f1 score",
+        "nlp pipeline",
+        "language processing",
+        "human language",
+        "word embedding",
+        "word embeddings",
+        "tf-idf"
+    ]
 
-    for topic, keywords in topics.items():
-        if any(word in q for word in keywords):
-            return topic
+    ml_keywords = [
+        "machine learning",
+        "supervised learning",
+        "unsupervised learning",
+        "classification algorithm",
+        "regression",
+        "random forest",
+        "decision tree",
+        "support vector machine",
+        "svm",
+        "knn",
+        "clustering"
+    ]
+
+    dl_keywords = [
+        "deep learning",
+        "neural network",
+        "cnn",
+        "rnn",
+        "lstm",
+        "backpropagation"
+    ]
+
+    if any(keyword in q for keyword in nlp_keywords):
+        return "NLP"
+
+    elif any(keyword in q for keyword in dl_keywords):
+        return "Deep Learning"
+
+    elif any(keyword in q for keyword in ml_keywords):
+        return "Machine Learning"
+
+    else:
+        return "Other"
+
 
     return "Other"
 
