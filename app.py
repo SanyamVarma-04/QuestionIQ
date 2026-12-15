@@ -239,23 +239,39 @@ analyze = st.button(
 
 if analyze:
 
-    if uploaded_file:
-        text = extract_pdf(uploaded_file)
+    if uploaded_file is not None:
+        try:
+            uploaded_file.seek(0)
+            text = extract_pdf(uploaded_file)
+
+            if not text.strip():
+                st.error(
+                    "PDF uploaded, but no readable text found. "
+                    "Please use a text-based PDF."
+                )
+                st.stop()
+
+        except Exception as e:
+            st.error(f"PDF reading error: {e}")
+            st.stop()
 
     else:
         text = question_text
 
-    if not text.strip():
+        if not text.strip():
+            st.warning(
+                "Please select a PDF file or paste your questions."
+            )
+            st.stop()
 
-        st.warning("Please upload a PDF or enter some text.")
+    questions = extract_questions(text)
 
-    else:
+    if not questions:
+        st.error("No numbered questions detected in the input.")
+        st.stop()
 
-        questions = extract_questions(text)
+    # Keep your existing code below this point
 
-        if not questions:
-
-            st.error("No questions detected. Please check your input.")
 
         else:
 
